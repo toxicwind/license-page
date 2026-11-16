@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * license-page — the mosaic pen's FIRST aesthetic surface: estate licensing
+ * license-page — the mosaic pen's FIRST aesthetic surface: Pens licensing
  * at a glance. Scans every pen/product for LICENSE, detects license type,
  * flags forks whose license may violate their upstream, and serves one
  * beautiful dark-glass page (phone-reachable via the tailscale funnel).
@@ -12,7 +12,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const PORT = Number(process.env.LICENSE_PAGE_PORT ?? 25222);
-const PENS = ["estate", "barn", "ranch", "geode", "olympus", "mosaic", "agentic-moment"];
+const PENS = ["Pens", "barn", "ranch", "geode", "olympus", "mosaic", "agentic-moment"];
 const ROOT = "/home/toxic/pens";
 
 type ProdLicense = {
@@ -81,7 +81,7 @@ function collectState() {
 
 const PAGE = `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>estate · licensing</title>
+<title>Pens · licensing</title>
 <style>
   @font-face { font-family:"sys"; src:local("Inter"), local("Roboto"), local("system-ui"); }
   :root {
@@ -147,7 +147,7 @@ const PAGE = `<!doctype html>
 </style></head>
 <body>
 <header>
-  <h1><span class="glyph"></span> <span class="crumb">estate</span> <span class="accent">/ licensing</span></h1>
+  <h1><span class="glyph"></span> <span class="crumb">Pens</span> <span class="accent">/ licensing</span></h1>
   <div class="sub" id="when">loading… · mosaic pen</div>
 </header>
 <div class="stats" id="chips"></div>

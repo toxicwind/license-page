@@ -1,4 +1,4 @@
-# license-page — estate licensing WTF surface
+# license-page — Pens licensing WTF surface
 
 Port 25222. Bun single-file server, zero deps.
 
