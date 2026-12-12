@@ -34,7 +34,7 @@ const licenseType = (text: string): string | null => {
 };
 
 const scanProduct = (pen: string, name: string): ProdLicense | null => {
-  const dir = join(ROOT, pen, "products", name);
+  const dir = existsSync(join(ROOT, pen, "product", name)) ? join(ROOT, pen, "product", name) : join(ROOT, pen, "products", name);
   try {
     if (!statSync(join(dir, ".git")).isDirectory()) return null;
   } catch {
@@ -64,7 +64,7 @@ const scanProduct = (pen: string, name: string): ProdLicense | null => {
 function collectState() {
   const products: ProdLicense[] = [];
   for (const pen of PENS) {
-    const pdir = join(ROOT, pen, "products");
+    const pdir = existsSync(join(ROOT, pen, "product")) ? join(ROOT, pen, "product") : join(ROOT, pen, "products");
     if (!existsSync(pdir)) continue;
     for (const name of readdirSync(pdir).sort()) {
       const p = scanProduct(pen, name);
@@ -181,7 +181,7 @@ refresh(); setInterval(refresh, 20000);
 
 const server = Bun.serve({
   port: PORT,
-  hostname: "0.0.0.0",
+  hostname: "127.0.0.1",
   async fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === "/api/state") return Response.json(collectState());
